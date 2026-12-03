@@ -26,6 +26,21 @@ Every PR must carry a fresh "Last updated" stamp and a rebuilt PDF, so readers c
 - **Show genuine disagreement.** Where sources still disagree, give each version with its source.
 - **Cite every claim.** Link to the local copy in `drive/`, `sources/` or `web/` when one exists.
 
+- **Accuracy over brevity.** Repeating a fact in two sections (e.g. the main timeline and the Yad Vashem resubmission section) is fine. In reviews, lead with claims that are unsupported, contradicted or misquoted. Raise duplication only when the copies have drifted apart or contradict each other.
+
+## Sources
+
+- **Keep a local copy and the original link.** Save every source under `drive/`, `sources/` or `web/`. Link the local copy and put the external URL in `data-original="…"`. The repository must still stand if outside links die.
+  - Exception: where a source's terms forbid republishing, cite it without a copy. Copyrighted books are cited by page. Leo Palache's USC Shoah Foundation testimony (VHA 4503) is cited by tape and timecode, linking to https://vha.usc.edu/testimony/4503, and paraphrased. Never commit a transcript of it.
+- **Don't cite Jurjen Hoekstra.** He is a family researcher, not an authority. This covers his 2013 life story, the 2020 booklet, his Yad Vashem report and the English "Story of the life". Where he names a source (for example a newspaper in his appendix or a facsimile of a document), cite that source instead. Remove existing references to him; don't keep them with a "cites no source" note. A claim that rests only on Hoekstra has no citation: find another source or drop it. Acknowledging his research, or describing his Yad Vashem proposal as a document, is not a citation.
+- **Prefer official records:** camp and transport records, museum figures, police documents, the 1952 Stichting letters.
+- **`drive/INDEX.md` says what each family-paper file is.** The filenames are Drive IDs, and the scans can't be searched as text. Check the index before opening scans, and add a row when you add a file to `drive/`.
+
+## Pull requests
+
+When a PR's findings come from someone's book, papers or help, name the person and the work in the PR title. Start the description with a "Source:" section: author, title, publisher, year, plus search terms. Separate what came from the source itself from what its leads turned up elsewhere. The owner searches PRs later to thank contributors.
+
 ## Publishing
 
-`.github/workflows/pages.yml` deploys to GitHub Pages on every push to `main`. A deploy sometimes stalls at "syncing files" and times out after 10 minutes. If it does, re-run it from Actions → Publish site → Run workflow.
+- **No paid services.** No custom domain, subscription or renewal. The archive must keep working after its owner is gone, with nobody maintaining it. Use the free `github.io` address. Free permanent archives (Zenodo, the Internet Archive, Software Heritage) are good additions.
+- `.github/workflows/pages.yml` deploys to GitHub Pages on every push to `main`. A deploy sometimes stalls at "syncing files" and times out after 10 minutes. If it does, re-run it from Actions → Publish site → Run workflow.
