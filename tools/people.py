@@ -135,6 +135,12 @@ PEOPLE = [
           'told his family that Jaap had prayed for the prisoners in Vught.',
           [person('Jacob Stigter', ['Jaap Stigter'], '1924-07-23', 'Honselersdijk', '1944-08-09', 'Kamp Vught')],
           section='jacob-stigter', name='Jaap Stigter', rows=r'Stigter', timeline=r'Stigter', feature='stigter-feature'),
+    entry('willem-santema',
+          'Willem Santema ("Ype Brandsma"), a leading man of the underground Trouw, whom Geert Greydanus met at the Satter '
+          'farm in 1943; Geert wrote to his widow about his last days in the Vught bunker.',
+          [person('Willem Santema', ['Ype Brandsma'], '1902-03-02', 'Scharnegoutum', None, 'Kamp Vught')],
+          title='Willem Santema ("Ype Brandsma"), and Geert Greydanus\'s letter to his widow',
+          rows=r'Santema', timeline=r'Santema'),
     entry('johannes-berlijn',
           "Johannes (Jo) Berlijn, Rotterdam forger for the LO, whose house was Geert Greydanus's first hiding place; "
           'killed in Kamp Vught on 30 August 1944.',
