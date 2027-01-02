@@ -266,7 +266,7 @@ EDGES = [
  ('geert', 'santema', RES, 'Met three times at the Satter farm in 1943. In August 1944 both were in the Vught bunker, where Van Braak passed greetings between them by way of other prisoners.',
   ['santema-1943', 'trouw-men-6-9-aug-1944'], '1943-04/1943-12 1944-08', 'santema-letter'),
  ('geert', 'atsma', OTH, 'Geert answered her letter on 2 August 1945 and told her of her husband’s last days.',
-  ['santema-letter-2-aug-1945'], '1945-08', 'santema-letter'),
+  ['santema-letter-2-aug-1945', 'people-santema'], '1945-08', 'santema-letter'),
  ('santema', 'atsma', FAM, 'Husband and wife.',
   ['people-santema'], '', 'nmk-santema'),
  ('santema', 'wil', RES, 'Wil named him among the Trouw leaders who met at the farm.',
