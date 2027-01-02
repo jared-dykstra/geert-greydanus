@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections: Geert Greydanus archive</title>
+<meta name="description" content="A graph of the people in the Geert Greydanus timeline and what connects them, with the groups, places and events they share.">
+<!-- Built by tools/graph.py from tools/graph_data.py. Do not edit. Includes these libraries:
+{{LICENSES}}
+-->
+<style>
+:root{--paper:#faf7f0;--card:#fffdf8;--ink:#2a2622;--muted:#6b635a;--rule:#e4ddcf;--accent:#8a3324;--accent-soft:#f3e6df;--node:#8d8378;--link:#b9ae9f;
+--family:#4a3aa7;--shelter:#eda100;--resistance:#2a78d6;--prison:#1baf7a;--persecution:#e34948;--other:#8d8378;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#1b1917;--card:#24211e;--ink:#ebe5da;--muted:#a69d91;--rule:#3a3530;--accent:#e08a6d;--accent-soft:#3a2a24;--node:#9a9084;--link:#5d554c;
+--family:#9a5fd0;--shelter:#c98500;--resistance:#4f9df0;--prison:#12a67c;--persecution:#d63f4c;--other:#9a9084}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:auto 1fr auto/1fr 370px;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+a{color:var(--accent)}
+header{grid-column:1/-1;border-bottom:1px solid var(--rule);background:var(--card);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+h1{font:600 20px/1.2 var(--serif);margin:0}
+header>a{font-size:13px}
+.set{display:flex;flex-wrap:wrap;gap:4px 14px;border:0;margin:0;padding:0;font-size:13px;align-items:center}
+.set legend{float:left;color:var(--muted);margin-right:10px;padding:0}
+.set label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;min-height:24px}
+.set input{accent-color:var(--accent);margin:0}
+.swatch{width:18px;height:3px;border-radius:2px;flex:none}
+.shape{width:12px;height:12px;flex:none;fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+#find{font:inherit;font-size:14px;padding:5px 9px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);width:210px}
+button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#stage{position:relative;min-width:0;min-height:0}
+#cy{position:absolute;inset:0}
+#tools{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;z-index:2}
+#time{border-top:1px solid var(--rule);background:var(--card);padding:8px 16px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;font-size:13px}
+#month{width:100%;accent-color:var(--accent);margin:0}
+#years{grid-column:2;position:relative;height:16px;margin:0 8px;color:var(--muted);font-size:11.5px}
+#years span{position:absolute;transform:translateX(-50%)}
+#when{grid-column:1/-1;min-height:20px}
+#when b{font-weight:600}
+.close{float:right;margin:0 0 6px 8px}
+.embed header h1,.embed header>a,.embed #panel:not(.open){display:none}
+.embed body{display:grid;grid-template:auto 1fr auto/1fr;height:100%}
+.embed header{padding:8px 12px;gap:4px 16px}
+.embed #stage{height:auto}
+.embed #panel{position:fixed;z-index:4;right:0;top:0;bottom:0;width:min(340px,88vw);border-left:1px solid var(--rule);border-top:0;box-shadow:-4px 0 16px #0003}
+#tip{position:absolute;pointer-events:none;z-index:3;max-width:280px;padding:6px 10px;background:var(--card);border:1px solid var(--rule);border-radius:6px;font-size:13px;line-height:1.4;box-shadow:0 2px 8px #0002}
+#panel{grid-row:2/4;grid-column:2;overflow:auto;border-left:1px solid var(--rule);background:var(--card);padding:16px}
+#panel h2{font:600 21px/1.25 var(--serif);margin:0 0 4px}
+#panel h3{font-size:12px;font-weight:600;color:var(--muted);margin:20px 0 4px}
+#panel p{margin:6px 0}
+#panel ul{list-style:none;margin:0;padding:0}
+#panel li{padding:8px 0;border-top:1px solid var(--rule)}
+.plain li{padding:2px 0!important;border:0!important}
+.name{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.name:focus-visible{outline:2px solid var(--accent)}
+.plain .name{font-weight:400}
+.kind{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px}
+.src{font-size:12.5px;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:800px){html,body{height:auto}body{display:block}#stage{height:62vh}#panel{border-left:0;border-top:1px solid var(--rule)}header{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Connections</h1>
+<a href="index.html">Geert Greydanus: the full timeline</a>
+<input id="find" type="search" list="names" placeholder="Find a name" aria-label="Find a person, group, place or event"><datalist id="names"></datalist>
+<fieldset class="set" id="types"><legend>Show with people</legend></fieldset>
+<fieldset class="set" id="kinds"><legend>Lines</legend></fieldset>
+</header>
+<div id="stage"><div id="cy" role="img" aria-label="Graph of connections. The same information is listed in the panel beside it."></div>
+<div id="tip" hidden></div>
+<div id="tools"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit">Show all</button><button id="focus" aria-pressed="false" disabled>Only direct connections</button></div></div>
+<div id="time"><button id="play" aria-pressed="false">▶ Play</button><input id="month" type="range" aria-label="Month"><button id="all" aria-pressed="true">All dates</button>
+<div id="years" aria-hidden="true"></div><div id="when" aria-live="off"></div></div>
+<aside id="panel" aria-live="polite"></aside>
+<noscript>This page needs JavaScript. The same people are in <a href="index.html#people-in-geerts-story">the timeline</a>.</noscript>
+{{LIBS}}<script>
+const DATA={{DATA}};
+const KINDS={family:'Family',shelter:'Hiding and shelter',resistance:'Resistance',prison:'Imprisoned',persecution:'Betrayal and persecution',other:'Other contact'};
+const START=1943*12,END=1947*12+11,MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TYPES={group:['Groups','round-hexagon'],place:['Places','round-rectangle'],event:['Events','diamond'],source:['Sources','rectangle']};
+const SHAPES={group:'M3.5 1h5L11.5 6 8.5 11h-5L.5 6z',place:'M1 1h10v10H1z',event:'M6 0l6 6-6 6-6-6z',source:'M2.5 0h7v12h-7z'};
+const EMBED=window.self!==window.top;if(EMBED){document.documentElement.classList.add('embed');document.head.append(Object.assign(document.createElement('base'),{target:'_top'}))}
+const $=s=>document.querySelector(s), byId=Object.fromEntries(DATA.nodes.map(n=>[n.id,n]));
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e}
+const swatch=k=>{const s=el('span',{className:'swatch'});s.style.background=`var(--${k})`;return s};
+const shape=t=>{const s=el('span');s.innerHTML=`<svg class="shape" viewBox="-1 -1 14 14"><path d="${SHAPES[t]}"/></svg>`;s.style.display='inline-flex';return s};
+for(const[t,[name]]of Object.entries(TYPES))$('#types').append(el('label',{},el('input',{type:'checkbox',value:t,checked:t=='group'}),shape(t),name));
+for(const[k,name]of Object.entries(KINDS))$('#kinds').append(el('label',{},el('input',{type:'checkbox',value:k,checked:k=='shelter'||k=='resistance'}),swatch(k),name));
+for(const n of [...DATA.nodes].sort((a,b)=>a.name.localeCompare(b.name)))$('#names').append(el('option',{value:n.name}));
+
+const degree={};DATA.edges.forEach(e=>{if(e.kind!='link'){degree[e.source]=(degree[e.source]||0)+1;degree[e.target]=(degree[e.target]||0)+1}});
+const cy=cytoscape({container:$('#cy'),minZoom:.15,maxZoom:3,elements:[
+  ...DATA.nodes.map(n=>({data:{...n,size:n.id=='geert'?46:n.type!='person'?26:14+2.2*Math.min(degree[n.id],9)}})),
+  ...DATA.edges.map((e,i)=>({data:{...e,id:'e'+i}}))]});
+function paint(){const c=getComputedStyle(document.documentElement),v=n=>c.getPropertyValue('--'+n).trim();
+ cy.style([
+  {selector:'node',style:{width:'data(size)',height:'data(size)','background-color':v('node'),label:'data(name)',color:v('ink'),'font-family':c.getPropertyValue('--sans'),'font-size':11,'text-valign':'bottom','text-margin-y':4,'text-wrap':'wrap','text-max-width':110,'text-background-color':v('paper'),'text-background-opacity':.8,'text-background-padding':1,'min-zoomed-font-size':7*devicePixelRatio,'border-width':2,'border-color':v('paper')}},
+  ...Object.entries(TYPES).map(([t,[,s]])=>({selector:`node[type="${t}"]`,style:{shape:s,'background-color':v('accent-soft'),'border-color':v('accent'),'border-width':1.5,'font-weight':600}})),
+  {selector:'node[type="source"]',style:{width:16,height:22,'font-weight':400}},
+  // In the small frame, the best-connected people and the groups are named first; zoom in for the rest.
+  ...(EMBED?[{selector:'node[type!="person"],node[size>24]',style:{'font-size':17,'text-max-width':150}}]:[]),
+  {selector:'#geert',style:{'background-color':v('accent'),'font-size':EMBED?22:15,'font-weight':600}},
+  {selector:'edge',style:{width:2,'line-color':v('link'),'curve-style':'bezier',opacity:.75}},
+  {selector:'edge[kind="link"]',style:{width:1}},
+  ...Object.keys(KINDS).map(k=>({selector:`edge[kind="${k}"]`,style:{'line-color':v(k)}})),
+  {selector:'edge[?sure]',style:{'line-style':'dashed'}},
+  {selector:'.off,edge.out',style:{display:'none'}},
+  {selector:'node.out',style:{opacity:.13,'text-opacity':0}},
+  {selector:'.dim',style:{opacity:.12}},
+  {selector:'.hot',style:{opacity:1,'min-zoomed-font-size':0,'z-index':9}},
+  {selector:'edge.hot',style:{width:3}},
+  {selector:'node.sel',style:{'border-color':v('ink'),'border-width':3}}])}
+paint();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
+
+let chosen=null,focused=false,now=null;
+const live=(e,m=now)=>m==null||e.when.some(([a,b])=>a<=m&&m<=b);
+const on=(box,v)=>$(`${box} input[value="${v}"]`).checked;
+const shown=()=>cy.elements().not('.off');
+function timing(){cy.batch(()=>{cy.elements().removeClass('out');if(now==null)return;cy.edges().forEach(e=>{if(!live(e.data()))e.addClass('out')});cy.nodes().forEach(n=>{if(!n.connectedEdges().not('.off,.out').length)n.addClass('out')})})}
+function layout(){// The same choices always give the same picture: the layout's random numbers are seeded.
+ const real=Math.random;let s=7;Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};
+ try{shown().layout({name:'fcose',quality:'proof',animate:false,randomize:true,nodeDimensionsIncludeLabels:true,nodeRepulsion:14000,idealEdgeLength:95,nodeSeparation:110,gravity:.3,padding:30}).run()}finally{Math.random=real}}
+function filter(){
+ cy.batch(()=>{
+  cy.elements().removeClass('off');
+  cy.nodes().forEach(n=>{const t=n.data('type');if(t!='person'&&!on('#types',t))n.addClass('off')});
+  cy.edges().forEach(e=>{const k=e.data('kind');if((k!='link'&&!on('#kinds',k))||e.connectedNodes('.off').length)e.addClass('off')});
+  if(focused&&chosen){const keep=chosen.union(chosen.connectedEdges().not('.off')).union(chosen.connectedEdges().not('.off').connectedNodes());
+   const between=keep.nodes().edgesWith(keep.nodes());cy.elements().not(keep).not(between).addClass('off')}
+  else cy.nodes().forEach(n=>{if(n!==chosen&&!n.same(chosen||cy.collection())&&!n.connectedEdges().not('.off').length)n.addClass('off')})});
+ timing();layout()}
+const around=n=>{const es=n.connectedEdges().not('.off,.out');return n.union(es).union(es.connectedNodes())};
+function mark(){cy.elements().removeClass('dim hot sel');if(!chosen)return;
+ const near=around(chosen);cy.elements().not(near).addClass('dim');near.addClass('hot');chosen.addClass('sel')}
+function select(id,move=true){
+ const n=byId[id];chosen=n?cy.getElementById(id):null;
+ if(n&&n.type!='person'&&!on('#types',n.type)){$(`#types input[value="${n.type}"]`).checked=true;filter()}
+ else if(n&&n.type=='person'&&!cy.getElementById(id).connectedEdges().not('.off').some(e=>e.data('kind')!='link')){DATA.edges.forEach(e=>{if(e.kind!='link'&&(e.source==id||e.target==id))$(`#kinds input[value="${e.kind}"]`).checked=true});filter()}
+ else if(focused||(chosen&&chosen.hasClass('off'))){if(!n)setFocus(false);filter()}
+ $('#focus').disabled=!n;mark();panel(n);$('#panel').classList.toggle('open',!!n);
+ if(!EMBED)history.replaceState(null,'',n?'#'+id:location.pathname+location.search);
+ if(n&&move)cy.animate({fit:{eles:around(chosen),padding:50}},{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:350})}
+function setFocus(v){focused=v;$('#focus').setAttribute('aria-pressed',v)}
+
+const nameButton=id=>el('button',{className:'name',textContent:byId[id].name,onclick:()=>select(id)});
+const monthName=m=>MONTHS[m%12].slice(0,3)+' '+Math.floor(m/12);
+const dates=e=>e.when.length?e.when.map(([a,b])=>a==b?monthName(a):monthName(a)+' – '+monthName(b)).join(', '):'undated';
+function papers(e){const d=el('div',{className:'src'},e.src.length>1?'Sources: ':'One source: ');e.src.forEach((s,i)=>d.append(i?'; ':'',nameButton('s-'+s)));return d}
+const closer=()=>EMBED?el('button',{className:'close',textContent:'Close',onclick:()=>select(null)}):null;
+function sources(at){const p=el('div',{className:'src'},'In the timeline: ');at.forEach((h,i)=>p.append(i?'; ':'',el('a',{href:'index.html#'+h,textContent:DATA.refs[h].replace(/^Timeline: /,'')})));return p}
+const kindLine=e=>el('div',{className:'kind'},swatch(e.kind),KINDS[e.kind]+' · '+dates(e)+(e.sure?' · '+e.sure:''));
+function panel(n){const p=$('#panel');p.scrollTop=0;
+ if(!n){
+  p.replaceChildren(el('h2',{textContent:'Who is connected to whom'}),
+   el('p',{textContent:'Choose a name here or in the graph to see what ties them to others, and where the timeline says so.'}),
+   el('p',{className:'small',textContent:'A line means a source connects two people. It does not always mean they knew each other, so read the reason. A dashed line marks a family account or an uncertain link. Claims that rest only on later family research are not drawn.'}));
+  for(const t of ['person','group','place','event','source']){const ns=DATA.nodes.filter(x=>x.type==t).sort((a,b)=>t=='person'?(degree[b.id]-degree[a.id]||a.name.localeCompare(b.name)):0);
+   p.append(el('h3',{textContent:t=='person'?'People, most connected first':TYPES[t][0]}),el('ul',{className:'plain'},...ns.map(x=>el('li',{},nameButton(x.id)))))}
+  return}
+ const mine=DATA.edges.filter(e=>e.source==n.id||e.target==n.id),other=e=>e.source==n.id?e.target:e.source;
+ p.replaceChildren(closer()||'',el('h2',{textContent:n.name}),el('p',{textContent:n.desc}),
+  el('p',{},el('a',{href:n.href,...(n.type=='source'&&!n.href.startsWith('index.html')?{target:'_blank',rel:'noopener'}:{}),textContent:n.type=='source'&&!n.href.startsWith('index.html')?'Open the source':n.href.startsWith('people/')?'Open their page':'Read in the timeline'})));
+ const direct=mine.filter(e=>e.kind!='link'),links=mine.filter(e=>e.kind=='link');
+ if(direct.length){const ks=Object.keys(KINDS);direct.sort((a,b)=>ks.indexOf(a.kind)-ks.indexOf(b.kind));
+  p.append(el('h3',{textContent:'People'}),el('ul',{},...direct.map(e=>el('li',{},nameButton(other(e)),kindLine(e),el('div',{textContent:e.why}),papers(e),sources(e.at)))))}
+ if(n.type=='source'){const es=DATA.edges.filter(e=>e.src&&e.src.includes(n.id.slice(2)));
+  p.append(el('h3',{textContent:'Connections it supports'}),el('ul',{},...es.map(e=>el('li',{},nameButton(e.source),' and ',nameButton(e.target),kindLine(e),el('div',{textContent:e.why}),e.src.length==1?el('div',{className:'src',textContent:'The only source for this connection'}):null))))}
+ else if(n.type=='person'){for(const t of ['group','place','event']){const ls=links.filter(e=>byId[e.target].type==t);
+   if(ls.length)p.append(el('h3',{textContent:TYPES[t][0]}),el('ul',{className:'plain'},...ls.map(e=>el('li',{},nameButton(e.target),' ',el('span',{className:'src',textContent:dates(e)})))))}}
+ else p.append(el('h3',{textContent:'People'}),el('ul',{className:'plain'},...links.map(e=>el('li',{},nameButton(e.source),' ',el('span',{className:'src',textContent:dates(e)})))),sources(links[0].at));
+ p.append(el('p',{},el('button',{textContent:'Back to all names',onclick:()=>{select(null);cy.fit(shown(),30)}})))}
+function edgePanel(e){const p=$('#panel');p.scrollTop=0;
+ p.classList.add('open');
+ p.replaceChildren(closer()||'',el('h2',{textContent:byId[e.source].name+' and '+byId[e.target].name}),e.kind=='link'?el('p',{textContent:byId[e.target].desc}):kindLine(e),
+  e.why?el('p',{textContent:e.why}):'',e.src?papers(e):'',e.at.length?sources(e.at):'',el('h3',{textContent:'Go to'}),el('ul',{className:'plain'},el('li',{},nameButton(e.source)),el('li',{},nameButton(e.target))))}
+
+cy.on('tap','node',e=>select(e.target.id(),false));
+cy.on('tap','edge',e=>{const d=e.target.data();chosen=null;cy.elements().removeClass('dim hot sel');const k=e.target.union(e.target.connectedNodes());cy.elements().not(k).addClass('dim');k.addClass('hot');
+ $('#focus').disabled=true;edgePanel(d);if(!EMBED)history.replaceState(null,'',location.pathname+location.search)});
+cy.on('tap',e=>{if(e.target===cy)select(null)});
+const tip=$('#tip');
+cy.on('mouseover','node,edge',e=>{const d=e.target.data();$('#cy').style.cursor='pointer';tip.textContent=e.target.isNode()?d.desc:byId[d.source].name+' and '+byId[d.target].name+(d.why?': '+d.why:'');tip.hidden=false});
+cy.on('mousemove',e=>{if(tip.hidden)return;const r=e.renderedPosition,w=$('#stage').clientWidth,h=$('#stage').clientHeight;tip.style.left=Math.max(4,Math.min(r.x+14,w-tip.offsetWidth-6))+'px';tip.style.top=Math.max(4,Math.min(r.y+14,h-tip.offsetHeight-6))+'px'});
+cy.on('mouseout','node,edge',()=>{tip.hidden=true;$('#cy').style.cursor=''});
+document.querySelectorAll('.set input').forEach(i=>i.onchange=()=>{filter();mark()});
+$('#find').oninput=e=>{const n=DATA.nodes.find(x=>x.name.toLowerCase()==e.target.value.trim().toLowerCase());if(n){select(n.id);e.target.value='';e.target.blur()}};
+$('#find').onkeydown=e=>{if(e.key!='Enter')return;const q=e.target.value.trim().toLowerCase(),n=q&&DATA.nodes.find(x=>x.name.toLowerCase().includes(q));if(n){select(n.id);e.target.value=''}};
+$('#fit').onclick=()=>{const was=focused;setFocus(false);select(null);if(was)filter();cy.animate({fit:{eles:shown(),padding:30}},{duration:250})};
+$('#focus').onclick=()=>{setFocus(!focused);filter();mark()};
+const zoom=f=>cy.zoom({level:cy.zoom()*f,renderedPosition:{x:cy.width()/2,y:cy.height()/2}});
+$('#in').onclick=()=>zoom(1.3);$('#out').onclick=()=>zoom(1/1.3);if(EMBED)cy.userZoomingEnabled(false);
+// Time: one month at a time, or all dates. People keep their places; what was not live that month is hidden.
+const slider=$('#month');slider.min=START;slider.max=END;slider.value=1944*12+3;
+for(const y of ['1943','1944','1945','1946','1947']){const s=el('span',{textContent:y});s.style.left=(y-1943)*12/(END-START)*100+'%';$('#years').append(s)}
+let timer=null;
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='▶ Play';$('#play').setAttribute('aria-pressed',false)}
+function setMonth(m){now=m;timing();mark();$('#all').setAttribute('aria-pressed',m==null);
+ if(m==null){$('#when').textContent='Showing every connection, whatever its date. Move the slider to see one month.';return}
+ slider.value=m;slider.setAttribute('aria-valuetext',MONTHS[m%12]+' '+Math.floor(m/12));
+ $('#when').replaceChildren(el('b',{textContent:MONTHS[m%12]+' '+Math.floor(m/12)}),DATA.moments[m]?'. '+DATA.moments[m]:'')}
+slider.oninput=()=>{stop();setMonth(+slider.value)};
+$('#all').onclick=()=>{stop();setMonth(null)};
+$('#play').onclick=()=>{if(timer)return stop();let m=now==null||now>=END?START:now;setMonth(m);$('#play').textContent='❚❚ Pause';$('#play').setAttribute('aria-pressed',true);
+ timer=setInterval(()=>{if(m>=END)return stop();setMonth(++m)},900)};
+setMonth(null);
+addEventListener('hashchange',()=>select(location.hash.slice(1)));
+filter();select(byId[location.hash.slice(1)]?location.hash.slice(1):null);
+</script>
+</body>
+</html>

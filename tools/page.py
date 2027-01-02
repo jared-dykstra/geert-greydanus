@@ -10,6 +10,7 @@ is set to the current UTC time on every run, running it twice gives the same fil
 runs this script first, so every page or PDF build carries a fresh stamp.
 """
 import functools, html, json, os, re, subprocess, sys
+import graph
 import people
 from urllib.parse import unquote
 from datetime import datetime, timezone
@@ -92,7 +93,7 @@ def add_anchors(*parts):
     return out
 
 
-SKIP_LINKS = ('https://github.com/jared-dykstra/geert-greydanus/issues', 'https://www.openstreetmap.org/')
+SKIP_LINKS = ('graph.html', 'https://github.com/jared-dykstra/geert-greydanus/issues', 'https://www.openstreetmap.org/')
 SAVED_FROM = re.compile(r'saved from (\S+?)(?: |\)| -->|$)', re.I | re.M)
 ONLINE_ONLY = [('https://collections.arolsen-archives.org/', 'Arolsen card images not bundled'),
                ('https://www.oorlogsbronnen.nl/zoeken', 'search page'),
@@ -360,6 +361,10 @@ main>h2:first-child{border-top:0;margin-top:16px}
 .src-opt strong{display:block;color:var(--accent);font-weight:600}
 .src-opt span{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 @media print{.src-pop{display:none}}
+.connections{margin:20px 0 28px}.connections iframe{display:block;width:100%;height:680px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+.connections figcaption{font:400 14px/1.5 var(--sans);color:var(--muted);margin-top:8px}
+@media (max-width:900px){.connections iframe{height:480px}}
+@media print{.connections iframe{display:none}}
 .anchor{margin-left:.35em;font:400 .8em var(--sans);color:var(--muted);text-decoration:none;opacity:0;transition:opacity .15s}
 h2:hover .anchor,h3:hover .anchor,h4:hover .anchor,tr:hover .anchor,.anchor:focus{opacity:1}
 .anchor:hover{color:var(--accent)}
@@ -492,3 +497,4 @@ if __name__ == '__main__':
     # people/ and sitemap.xml belong to the published page, not to a preview written elsewhere.
     if os.path.abspath(out) == os.path.join(ROOT, 'index.html'):
         people.build(ROOT, body, updated, now, CSS, PERSON_SCRIPT, saved_dates)
+        graph.build(ROOT)

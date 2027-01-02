@@ -1,6 +1,6 @@
 # Fails a pull request unless it carries a fresh "Last updated" stamp and a rebuilt PDF, so readers
 # can always tell whether their copy of the page or PDF is current. Fix a failure by running
-# tools/build_pdf.sh and pushing the result.
+# tools/build_pdf.sh and pushing the result. The second job checks the connections graph (tools/graph.py).
 name: Check stamp
 
 on:
@@ -30,3 +30,11 @@ jobs:
             echo "::error::The Last updated stamp is not newer than main's. Run tools/build_pdf.sh and push."; exit 1; fi
           if git diff --quiet "$BASE" HEAD -- geert-greydanus-timeline.pdf; then
             echo "::error::The PDF was not rebuilt in this PR. Run tools/build_pdf.sh and push."; exit 1; fi
+  # Fails if graph.html does not match the timeline, or if timeline text has changed since the graph was last
+  # compared with it. GitHub checks out the PR merged with main, so a change on main counts too.
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the connections graph against the timeline
+        run: python3 tools/graph.py --check

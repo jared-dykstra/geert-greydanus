@@ -246,7 +246,8 @@ def site_map(pdf):
     items = ''.join('<li><a href="%s/%s.html">%s</a> <span class="desc">%s</span></li>'
                     % (DIR, e['slug'], html.escape(e['name']), html.escape(e['desc'])) for e in PEOPLE)
     return ('<section class="site-map"><h2 id="site-map">Site map</h2>\n'
-            '<ul><li><a href="%s">The timeline as a PDF</a> <span class="desc">The same document, for printing or keeping.</span></li></ul>\n'
+            '<ul><li><a href="%s">The timeline as a PDF</a> <span class="desc">The same document, for printing or keeping.</span></li>'
+            '<li><a href="graph.html">Connections</a> <span class="desc">A graph of the people in the timeline, what ties them together and the source for each tie.</span></li></ul>\n'
             '<h3 id="site-map-people">Pages for people in the timeline</h3>\n<ul>%s</ul>\n</section>' % (pdf, items))
 
 
@@ -394,7 +395,8 @@ def build(root, body, updated, now, css, script, saved_dates):
     def full(t):
         return re.sub(r'T(\d\d:\d\d)Z$', r'T\1:00Z', t)
     rows = ['<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (BASE, full(stamp_iso)),
-            '<url><loc>%sgeert-greydanus-timeline.pdf</loc><lastmod>%s</lastmod></url>' % (BASE, full(stamp_iso))]
+            '<url><loc>%sgeert-greydanus-timeline.pdf</loc><lastmod>%s</lastmod></url>' % (BASE, full(stamp_iso)),
+            '<url><loc>%sgraph.html</loc><lastmod>%s</lastmod></url>' % (BASE, full(stamp_iso))]
     rows += ['<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (url(e['slug']), full(lastmods[e['slug']])) for e in PEOPLE]
     open(os.path.join(root, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n'
