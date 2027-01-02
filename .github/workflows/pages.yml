@@ -27,9 +27,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Two PRs merged one after the other can leave the committed graph.html behind the timeline. This
+      # brings it up to date, or, if the change has not been reviewed, publishes the committed copy; the
+      # graph job below then fails, so that someone is told.
+      - name: Rebuild the connections graph
+        run: python3 tools/graph.py --publish || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the connections graph was reviewed against the timeline
+        run: python3 tools/graph.py --check
