@@ -30,11 +30,22 @@ jobs:
             echo "::error::The Last updated stamp is not newer than main's. Run tools/build_pdf.sh and push."; exit 1; fi
           if git diff --quiet "$BASE" HEAD -- geert-greydanus-timeline.pdf; then
             echo "::error::The PDF was not rebuilt in this PR. Run tools/build_pdf.sh and push."; exit 1; fi
-  # Fails if graph.html does not match the timeline, or if timeline text has changed since the graph was last
-  # compared with it. GitHub checks out the PR merged with main, so a change on main counts too.
+  # Fails if graph.html does not match the timeline, or if the timeline has changed since the graph was last
+  # compared with it. GitHub checks out the PR merged with main, so a change on main counts too. The job's
+  # summary lists what this PR says was reviewed, for whoever approves it.
   graph:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: List what this PR marks as reviewed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          {
+            echo "### Marked as compared with the connections graph in this PR"
+            git diff -U0 "$BASE" HEAD -- tools/graph/reviewed.json | grep -E '^[+-]"' | sed -E 's/^[+-]"(.*)": "[0-9a-f]+",?$/- \1/' | sort -u
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Check the connections graph against the timeline
         run: python3 tools/graph.py --check

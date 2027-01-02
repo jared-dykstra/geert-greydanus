@@ -24,9 +24,9 @@ Every PR must carry a fresh "Last updated" stamp and a rebuilt PDF, so readers c
 
 `graph.html` shows who was connected to whom. Its data, `tools/graph_data.py`, is written by hand from the timeline, so every PR that changes the timeline must check it:
 
-1. `tools/build_pdf.sh` lists every timeline row, People row and cited section that is new, gone or reworded, with the connections that cite it. Compare each one with `tools/graph_data.py`.
-2. Correct what no longer holds. Add new people and connections, each with the rows that say it, its months and the sources that support it themselves. Remove what the timeline no longer supports.
-3. Only then run `python3 tools/graph.py --reviewed`, and commit `graph.html` and `tools/graph/reviewed.json`. Never run `--reviewed` just to make the check pass.
+1. `tools/build_pdf.sh` lists every part of the timeline whose text or links are new, gone or changed, with the connections that cite it, and every entry in `tools/graph_data.py` that has not been reviewed as it stands. Compare each one with `tools/graph_data.py`.
+2. Correct what no longer holds. Add new people and connections, each with the rows that say it, its months and the sources that support it themselves. Give only months the timeline states, not ones worked out from an age or a year. Where sources differ, say so in the entry. Remove what the timeline no longer supports.
+3. Only then run `python3 tools/graph.py --reviewed`, and commit `graph.html` and `tools/graph/reviewed.json`. Never run `--reviewed` just to make the check pass. In the PR description, say what was compared and what changed in the graph.
 
 The pull-request check fails until this is done. The rules under [Sources](#sources) apply to the graph too: no connection may rest only on Hoekstra, and someone in the People table who cannot be drawn goes in `NOT_DRAWN` with the reason.
 
